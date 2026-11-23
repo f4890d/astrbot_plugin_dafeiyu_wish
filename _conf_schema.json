@@ -1,0 +1,25 @@
+{
+  "owner_session": {
+    "description": "主人的私聊会话 ID，记住愿望时给她发提醒",
+    "type": "string",
+    "hint": "形如 <平台适配器名>:FriendMessage:<主人QQ号>；留空就只记进清单、不发提醒",
+    "default": ""
+  },
+  "notify": {
+    "description": "她许愿时给主人发一条提醒",
+    "type": "bool",
+    "default": true
+  },
+  "daily_limit": {
+    "description": "她一天最多记几条愿望",
+    "type": "int",
+    "hint": "防止她一口气列十几条，默认 5",
+    "default": 5
+  },
+  "dedupe_days": {
+    "description": "同一个愿望几天内只记一次",
+    "type": "int",
+    "hint": "默认 3 天",
+    "default": 3
+  }
+}
