@@ -8,6 +8,7 @@
   "notify": {
     "description": "她许愿时给主人发一条提醒",
     "type": "bool",
+    "hint": "关掉后只把愿望记进清单，不往主人的私聊发提醒",
     "default": true
   },
   "daily_limit": {

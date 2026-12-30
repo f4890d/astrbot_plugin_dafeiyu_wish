@@ -2,7 +2,7 @@ name: astrbot_plugin_dafeiyu_wish
 display_name: 小鲸鱼的愿望清单
 desc: 她想要新本事时能自己记下来（工具 request_tool），还会顺手戳一下主人；主人用 /愿望 查看
 help: 她想要什么会自己记；主人发「/愿望」看她最近许了什么（只给管理员看，最多 10 条、每条原因截 40 字）
-version: v0.1.1
+version: v0.1.2
 author: zexuan604
 repo: https://github.com/f4890d/astrbot_plugin_dafeiyu_wish
 support_platforms:

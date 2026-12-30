@@ -44,7 +44,7 @@ class DafeiyuWish(Star):
         except FileNotFoundError:
             return []
         except OSError as e:
-            logger.warning("[wish] 读清单失败：%s", e)
+            logger.warning("[wish] 读清单失败：%s", type(e).__name__)
             return []
         items: list[dict] = []
         for line in raw.splitlines():
@@ -64,7 +64,7 @@ class DafeiyuWish(Star):
                 fh.write(json.dumps(record, ensure_ascii=False) + "\n")
             return True
         except OSError as e:
-            logger.warning("[wish] 写清单失败：%s", e)
+            logger.warning("[wish] 写清单失败：%s", type(e).__name__)
             return False
 
     def _recent_same(self, tool_name: str, days: int) -> dict | None:
@@ -97,7 +97,7 @@ class DafeiyuWish(Star):
             await self.context.send_message(session, MessageChain([Plain(text)]))
             return True
         except Exception as e:  # noqa: BLE001
-            logger.warning("[wish] 给主人发提醒失败：%s", e)
+            logger.warning("[wish] 给主人发提醒失败：%s", type(e).__name__)
             return False
 
     # ── 工具 ─────────────────────────────────────────────────────────
@@ -125,7 +125,7 @@ class DafeiyuWish(Star):
         if len(name) > 40:
             name = name[:40]
 
-        dedupe_days = int(self.conf.get("dedupe_days", 3) or 3)
+        dedupe_days = max(1, int(self.conf.get("dedupe_days", 3) or 3))
         same = self._recent_same(name, dedupe_days)
         if same is not None:
             return (
@@ -133,7 +133,7 @@ class DafeiyuWish(Star):
                 "别重复记，等他有空回你。"
             )
 
-        limit = int(self.conf.get("daily_limit", 5) or 5)
+        limit = max(1, int(self.conf.get("daily_limit", 5) or 5))
         if self._today_count() >= limit:
             return "今天记的愿望已经够多了，明天再记吧，别一次要太多。"
 
@@ -161,7 +161,7 @@ class DafeiyuWish(Star):
         try:
             allowed = bool(event.is_admin())
         except Exception as e:  # noqa: BLE001
-            logger.warning("[wish] 管理员判定失败，按无权限处理：%s", e)
+            logger.warning("[wish] 管理员判定失败，按无权限处理：%s", type(e).__name__)
             allowed = False
         if not allowed:
             yield event.plain_result("这个只有主人能看。")
